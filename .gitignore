@@ -2,3 +2,4 @@
 .env.*
 __pycache__/
 PLAN.md
+dict_test.py
