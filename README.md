@@ -8,7 +8,7 @@ Ein Heizungsbauer (fiktiv, ca. 300 Mitarbeitende) bekommt Anfragen über mehrere
 ## Ablauf
 1. **Webhook (n8n):** empfängt die Anfrage als JSON (`vorgang_id`, `quelle`, `name`, `telefon`, `nachricht`).
 2. **Google Gemini:** liest nur die Nachricht und gibt JSON zurück: Anliegen, Kategorie (6 feste Werte), Dringlichkeit (Hoch/Mittel/Niedrig), Rückrufzeitraum.
-3. **Edit Fields:** wandelt Geminis Text in ein Objekt um; Name und Telefon kommen direkt aus dem Webhook.
+3. **Edit Fields:** Gemini antwortet mit Text; `JSON.parse` macht daraus einzelne Felder, die Airtable den Spalten zuordnen kann. Name und Telefon kommen direkt aus dem Webhook.
 4. **Airtable:** „Create or update“ über `vorgang_id`.
 
 ## Designentscheidungen
@@ -37,5 +37,5 @@ Ein Heizungsbauer (fiktiv, ca. 300 Mitarbeitende) bekommt Anfragen über mehrere
 - Ausbaustufe: Agent zur Rückrufvorbereitung, nur wenn der feste Ablauf nicht reicht.
 
 ## Dateien und Ausführen
-- `n8n/rueckruf-agent-eingang.json`: Workflow-Export (in n8n importieren, eigene Credentials für Gemini und Airtable anlegen)
+- `n8n/kundenanfragen-eingang.json`: Workflow-Export (in n8n importieren, eigene Credentials für Gemini und Airtable anlegen)
 - `normalize.py`, `test_normalize.py`: Normalisierung + Tests (`pytest`)
