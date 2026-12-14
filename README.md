@@ -53,13 +53,17 @@ Ein Heizungsbauer (fiktiv, ca. 300 Mitarbeitende) bekommt Anfragen über mehrere
 ## Weitere Tests
 - **Upsert:** 3 Läufe mit derselben `vorgang_id` → 1 Datensatz. Manuelle Änderung in Airtable wird beim nächsten Lauf überschrieben.
 - **`normalize.py`:** 14 Tests mit pytest. Im Workflow eingebunden; Testlauf: `+49 (0) 89 1234567` → `+49891234567`, Original in `telefon_original`.
+- **Fehlerfälle im Workflow (14.12.2026, Vorhersage jeweils vorher notiert):**
+  - *Dienst aus:* Der HTTP-Knoten bricht ab („The service refused the connection“), Airtable bleibt unverändert. Weil der Webhook sofort antwortet, hat der Absender trotzdem schon „ok“ bekommen: Die Anfrage geht verloren und ist nur unter „Executions“ in n8n sichtbar. Gemini wurde vorher schon aufgerufen.
+  - *Ungültige Eingabe:* Der Dienst antwortet jetzt mit Status 400 und einer klaren Meldung, wenn `telefon` fehlt, leer oder kein Text ist oder die Anfrage kein gültiges JSON ist (vorher: immer 200 bzw. Absturz ohne Antwort). Test in n8n mit leerem Feld: Knoten zeigt `400 - {"fehler": "Feld telefon fehlt, ist leer oder kein Text."}`. Eine ausländische Nummer bleibt bewusst 200 mit `telefon: null` (fachlicher Fall, kein Eingabefehler).
+  - *Retry On Fail* im HTTP-Knoten ist aus. Wiederholen hilft bei kurzen Ausfällen, nicht bei 400 (gleiche Eingabe, gleicher Fehler). Nicht getestet.
 - **Testset-Skript:** 23 Tests (`test_bewertung.py`) für Bewertungslogik, Wiederholungen bei Fehlern (429/5xx) und das Laden des Testsets, ohne Internet über ein Schein-Modell.
 
 ## Grenzen
 - Fiktive Firma, fiktive Daten.
 - Der Absender ist simuliert (Testanfragen per PowerShell, `vorgang_id` von Hand gesetzt).
 - Läuft lokal; der Webhook hat keine Authentifizierung.
-- Der Normalisierungsdienst muss parallel laufen. Was bei seinem Ausfall passiert, ist noch nicht getestet.
+- Der Normalisierungsdienst muss parallel laufen. Fällt er aus, bricht der Lauf ab und die Anfrage geht ohne Hinweis an den Absender verloren (getestet, siehe oben). Es gibt noch keinen Fehlerpfad.
 - Das Modell kennt das aktuelle Datum nicht („Termin am Donnerstag verschieben“ kann es nicht als heute erkennen).
 - Gemini-Preview-Modell: Verhalten kann sich ändern; für einen echten Einsatz eine stabile Version wählen und das Testset erneut laufen lassen.
 - Mit AI-Coding-Tools (Claude Code, Claude) gebaut. Aufbau, Entscheidungen, Ground Truth und Tests habe ich selbst festgelegt bzw. ausgeführt.
@@ -69,7 +73,7 @@ Ein Heizungsbauer (fiktiv, ca. 300 Mitarbeitende) bekommt Anfragen über mehrere
 - Feld `verdacht_manipulation` (ja/nein): Verdacht auf versteckte Anweisungen per fester Prüfung im Code markieren, ein Mensch sieht nach. Nicht als eigene Kategorie, weil dieselbe Nachricht trotzdem eine echte Anfrage enthalten kann.
 - Status „kein Rückruf nötig“ (leere Nachrichten, Werbung).
 - Aktuelles Datum und Uhrzeit an das Modell übergeben.
-- Fehlerfall: Statuscodes, Wiederholungen, Prüfliste.
+- Fehlerpfad: Im HTTP-Knoten „On Error → Continue (using error output)“ und fehlgeschlagene Anfragen trotzdem mit Status „Prüfen“ in Airtable schreiben, damit ein Mensch sie sieht. Retry nur für Verbindungsfehler.
 
 ## Dateien und Ausführen
 - `n8n/kundenanfragen-eingang.json`: Workflow-Export (in n8n importieren, eigene Credentials für Gemini und Airtable anlegen)

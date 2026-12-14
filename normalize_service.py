@@ -15,8 +15,18 @@ PORT = 8765
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         laenge = int(self.headers.get("Content-Length", 0))
-        daten = json.loads(self.rfile.read(laenge))
+        try:
+            daten = json.loads(self.rfile.read(laenge))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            return self.antworten(400, {"fehler": "Anfrage ist kein gültiges JSON."})
+        if not isinstance(daten, dict):
+            return self.antworten(400, {"fehler": "Erwartet wird ein JSON-Objekt mit dem Feld telefon."})
         original = daten.get("telefon")
+        # Eingabefehler (Feld fehlt, leer oder kein Text) -> 400, damit der Aufrufer es merkt.
+        # Eine Nummer, die sich nicht normalisieren lässt (z. B. Ausland), ist dagegen ein
+        # fachlicher Fall -> 200 mit telefon null, ein Mensch sieht telefon_original.
+        if not isinstance(original, str) or not original.strip():
+            return self.antworten(400, {"fehler": "Feld telefon fehlt, ist leer oder kein Text."})
         self.antworten(200, {
             "telefon_original": original,
             "telefon": normalize_phone(original),
