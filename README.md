@@ -83,6 +83,7 @@ Ein Heizungsbauer (fiktiv, ca. 300 Mitarbeitende) bekommt Anfragen über mehrere
 - `prompts/v1.txt`, `prompts/v2.txt`: die verglichenen Prompts
 - `testset/faelle.csv`: 23 Fälle mit Ground Truth
 - `ergebnisse/`: Einzelergebnisse je Lauf und `uebersicht.csv`
+- `docs/decision-memo.md`: Entscheidungsvorlage für einen Pilot inkl. DSGVO und AI Act
 
 ```
 pip install pytest
