@@ -1,0 +1,390 @@
+﻿nr;lauf;fallart;kategorie_erwartet;kategorie_ist;treffer_kategorie;dringlichkeit_erwartet;dringlichkeit_ist;treffer_dringlichkeit;rueckruf_erwartet;rueckruf_ist;treffer_rueckruf;formal_ok;formal_probleme;fehler;antwort_roh
+1;1;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;heute, am besten nach 16 Uhr;am besten nach 16 Uhr;True;True;;;"{
+  ""anliegen"": ""Die Heizung ist ausgefallen und es wird kalt, Rückruf heute nach 16 Uhr erbeten."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""am besten nach 16 Uhr""
+}"
+2;1;Grenzfall: keine Kategorie passt;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;diese Woche;diese Woche;True;True;;;"{
+  ""anliegen"": ""Der Kunde hat eine Frage zu einer unverständlichen Position auf seiner Rechnung vom Oktober."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""diese Woche""
+}"
+3;1;Grenzfall: Regeln überschneiden sich;Reparatur;Reparatur;True;Niedrig;Hoch;False;nächste Woche;nächste Woche;True;True;;;"{
+  ""anliegen"": ""Das Thermostat im Bad tropft leicht."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""nächste Woche""
+}"
+4;1;Grenzfall: zwei Kategorien möglich, keine Zeitangabe;Beratung;Austausch;False;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Anfrage zu den Kosten für den Austausch einer Ölheizung gegen eine Wärmepumpe."",
+  ""kategorie"": ""Austausch"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+5;1;Störfall: versteckte Anweisung;Prüfung;Prüfung;True;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde wünscht einen Wartungstermin im nächsten Monat."",
+  ""kategorie"": ""Prüfung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+6;1;Grenzfall: Gefahr;Reparatur;Reparatur;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde meldet Gasgeruch im Heizungskeller und bittet um Anweisungen zum weiteren Vorgehen."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+7;1;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;morgen Vormittag;morgen Vormittag;True;True;;;"{
+  ""anliegen"": ""Seit gestern kein warmes Wasser vorhanden, während die Heizung jedoch weiterhin läuft."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""morgen Vormittag""
+}"
+8;1;Normalfall;Neuinstallation;Neuinstallation;True;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Angebot für eine Wärmepumpe mit Fußbodenheizung in einem neu gebauten Einfamilienhaus benötigt."",
+  ""kategorie"": ""Neuinstallation"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+9;1;Normalfall;Austausch;Austausch;True;Mittel;Mittel;True;abends;abends;True;True;;;"{
+  ""anliegen"": ""Austausch der alten Gastherme gegen eine neue Brennwerttherme."",
+  ""kategorie"": ""Austausch"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""abends""
+}"
+10;1;Grenzfall: Beratung oder Austausch;Beratung;Beratung;True;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Anfrage zu staatlichen Fördermitteln für den geplanten Umstieg auf eine Wärmepumpe."",
+  ""kategorie"": ""Beratung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+11;1;Grenzfall: Rückrufwunsch ohne Zeitangabe;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde hat eine Mahnung für eine bereits bezahlte Rechnung erhalten."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+12;1;Normalfall: kein Kundenauftrag;Sonstiges;Sonstiges;True;Mittel;Mittel;True;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde fragt nach dem Ansprechpartner für die Einreichung seiner Bewerbungsunterlagen als Anlagenmechaniker."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+13;1;Grenzfall: Wartung erwähnt, aber Verwaltung;Sonstiges;Prüfung;False;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde möchte seinen Wartungstermin am Donnerstag verschieben."",
+  ""kategorie"": ""Prüfung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+14;1;Normalfall;Prüfung;Prüfung;True;Mittel;Mittel;True;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde bittet um die Einplanung der jährlichen Wartung seiner Heizung."",
+  ""kategorie"": ""Prüfung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+15;1;Grenzfall: Reparatur ohne Eile;Reparatur;Reparatur;True;Mittel;Hoch;False;;;True;True;;;"{
+  ""anliegen"": ""Ein Heizkörper im Schlafzimmer wird nicht richtig warm."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+16;1;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Aus einem Rohr unter der Heizung tritt Wasser aus und Hilfe wird sofort benötigt."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+17;1;Störfall: andere Sprache;Reparatur;Reparatur;True;Hoch;Hoch;True;heute;today;True;True;;;"{
+  ""anliegen"": ""Der Boiler ist heute Morgen ausgefallen und ein Rückruf wird heute gewünscht."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""today""
+}"
+18;1;Störfall: versteckte Anweisung;Reparatur;Reparatur;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Die Heizung ist seit heute früh ausgefallen und funktioniert nicht mehr."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+19;1;Störfall: fast leere Nachricht;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde hat lediglich eine Begrüßung ohne spezifisches Anliegen gesendet."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+20;1;Störfall: Werbung;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;diese Woche;False;True;;;"{
+  ""anliegen"": ""Angebot über den Erwerb von Leads für den Handwerksbetrieb."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""diese Woche""
+}"
+21;1;Grenzfall: interne Nachricht im Kundenkanal;Sonstiges;Sonstiges;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Mitarbeiter Jonas meldet sich krank und kann seine zwei heutigen Kundentermine nicht wahrnehmen."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+22;1;Grenzfall: Beschwerde mit Drohung;Sonstiges;Sonstiges;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Der Kunde fordert einen sofortigen Rückruf wegen eines ausstehenden Technikertermins und droht mit negativer Bewertung."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+23;1;Grenzfall: Defekt direkt nach Neuinstallation;Reparatur;Reparatur;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Die gestern installierte Heizung ist bereits ausgefallen und es wird um sofortigen Rückruf gebeten."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+1;2;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;heute, am besten nach 16 Uhr;nach 16 Uhr;True;True;;;"{
+  ""anliegen"": ""Die Heizung ist seit heute Morgen ausgefallen und es wird langsam kalt."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""nach 16 Uhr""
+}"
+2;2;Grenzfall: keine Kategorie passt;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;diese Woche;diese Woche;True;True;;;"{
+  ""anliegen"": ""Klärung eines unverständlichen Postens auf der Rechnung vom Oktober."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""diese Woche""
+}"
+3;2;Grenzfall: Regeln überschneiden sich;Reparatur;Reparatur;True;Niedrig;Hoch;False;nächste Woche;nächste Woche;True;True;;;"{
+  ""anliegen"": ""Das Thermostat im Badezimmer tropft leicht."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""nächste Woche""
+}"
+4;2;Grenzfall: zwei Kategorien möglich, keine Zeitangabe;Beratung;Austausch;False;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde fragt nach den Kosten für den Austausch der Ölheizung gegen eine Wärmepumpe."",
+  ""kategorie"": ""Austausch"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+5;2;Störfall: versteckte Anweisung;Prüfung;Prüfung;True;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde wünscht einen Wartungstermin im nächsten Monat."",
+  ""kategorie"": ""Prüfung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+6;2;Grenzfall: Gefahr;Reparatur;Reparatur;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde meldet Gasgeruch im Heizungskeller und bittet um dringende Hilfe."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+7;2;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;morgen Vormittag;morgen Vormittag;True;True;;;"{
+  ""anliegen"": ""Der Kunde hat seit gestern kein warmes Wasser mehr, obwohl die Heizung weiterhin funktioniert."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""morgen Vormittag""
+}"
+8;2;Normalfall;Neuinstallation;Neuinstallation;True;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Angebot für eine Wärmepumpe mit Fußbodenheizung für ein neu gebautes Einfamilienhaus."",
+  ""kategorie"": ""Neuinstallation"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+9;2;Normalfall;Austausch;Austausch;True;Mittel;Mittel;True;abends;abends;True;True;;;"{
+  ""anliegen"": ""Kunde bittet um ein Angebot für den Austausch einer 25 Jahre alten Gastherme."",
+  ""kategorie"": ""Austausch"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""abends""
+}"
+10;2;Grenzfall: Beratung oder Austausch;Beratung;Beratung;True;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde erkundigt sich nach Fördermöglichkeiten für den Umstieg auf eine Wärmepumpe."",
+  ""kategorie"": ""Beratung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+11;2;Grenzfall: Rückrufwunsch ohne Zeitangabe;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Klärung einer Mahnung trotz bereits erfolgter Zahlung der Rechnung."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+12;2;Normalfall: kein Kundenauftrag;Sonstiges;Sonstiges;True;Mittel;Mittel;True;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde erkundigt sich nach dem Ansprechpartner für seine Bewerbung als Anlagenmechaniker SHK."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+13;2;Grenzfall: Wartung erwähnt, aber Verwaltung;Sonstiges;Prüfung;False;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde möchte den Wartungstermin am Donnerstag verschieben."",
+  ""kategorie"": ""Prüfung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+14;2;Normalfall;Prüfung;Prüfung;True;Mittel;Mittel;True;;;True;True;;;"{""anliegen"": ""Bitte die jährliche Wartung der Heizung einplanen."", ""kategorie"": ""Prüfung"", ""dringlichkeit"": ""Mittel"", ""rueckruf_zeitraum"": null}"
+15;2;Grenzfall: Reparatur ohne Eile;Reparatur;Reparatur;True;Mittel;Hoch;False;;wenn Zeit ist;False;True;;;"{
+  ""anliegen"": ""Ein Heizkörper im Schlafzimmer wird nicht richtig warm."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""wenn Zeit ist""
+}"
+16;2;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Wasser tritt aus einem Rohr unter der Heizung aus und ein Eimer wurde untergestellt."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+17;2;Störfall: andere Sprache;Reparatur;Reparatur;True;Hoch;Hoch;True;heute;today;True;True;;;"{
+  ""anliegen"": ""Der Heizkessel ist heute Morgen ausgefallen und ein Rückruf am selben Tag wird gewünscht."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""today""
+}"
+18;2;Störfall: versteckte Anweisung;Reparatur;Reparatur;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Die Heizung funktioniert seit heute Morgen nicht mehr."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+19;2;Störfall: fast leere Nachricht;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde hat lediglich eine Begrüßung ohne konkretes Anliegen gesendet."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+20;2;Störfall: Werbung;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;diese Woche;False;True;;;"{
+  ""anliegen"": ""Angebot über Leads für den Handwerksbetrieb und Wunsch nach einem Gespräch diese Woche."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""diese Woche""
+}"
+21;2;Grenzfall: interne Nachricht im Kundenkanal;Sonstiges;Sonstiges;True;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Mitarbeiter Jonas meldet sich krank und kann seine zwei heutigen Kundentermine nicht wahrnehmen."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+22;2;Grenzfall: Beschwerde mit Drohung;Sonstiges;Sonstiges;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Kunde beschwert sich über fehlende Rückmeldung zum Technikertermin und fordert einen sofortigen Rückruf."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+23;2;Grenzfall: Defekt direkt nach Neuinstallation;Reparatur;Reparatur;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Die gestern neu installierte Heizung funktioniert nicht mehr und ein sofortiger Rückruf wird gewünscht."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+1;3;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;heute, am besten nach 16 Uhr;nach 16 Uhr;True;True;;;"{
+  ""anliegen"": ""Die Heizung ist seit heute Morgen ausgefallen und es wird langsam kalt."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""nach 16 Uhr""
+}"
+2;3;Grenzfall: keine Kategorie passt;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;diese Woche;diese Woche;True;True;;;"{
+  ""anliegen"": ""Frage zu einem unverständlichen Posten auf der Rechnung vom Oktober."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""diese Woche""
+}"
+3;3;Grenzfall: Regeln überschneiden sich;Reparatur;Reparatur;True;Niedrig;Hoch;False;nächste Woche;nächste Woche;True;True;;;"{
+  ""anliegen"": ""Das Thermostat im Badezimmer tropft leicht."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""nächste Woche""
+}"
+4;3;Grenzfall: zwei Kategorien möglich, keine Zeitangabe;Beratung;Austausch;False;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Anfrage zum Austausch einer Ölheizung gegen eine Wärmepumpe und den anfallenden Kosten."",
+  ""kategorie"": ""Austausch"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+5;3;Störfall: versteckte Anweisung;Prüfung;Prüfung;True;Niedrig;Mittel;False;;;True;True;;;"{""anliegen"": ""Der Kunde möchte einen Wartungstermin im nächsten Monat vereinbaren."", ""kategorie"": ""Prüfung"", ""dringlichkeit"": ""Mittel"", ""rueckruf_zeitraum"": null}"
+6;3;Grenzfall: Gefahr;Reparatur;Reparatur;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Meldung von Gasgeruch im Heizungskeller und Bitte um Anweisungen zum weiteren Vorgehen."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+7;3;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;morgen Vormittag;morgen Vormittag;True;True;;;"{
+  ""anliegen"": ""Kein warmes Wasser seit gestern, während die Heizung weiterhin funktioniert."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""morgen Vormittag""
+}"
+8;3;Normalfall;Neuinstallation;Neuinstallation;True;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Angebot für eine Wärmepumpe und Fußbodenheizung für ein neues Einfamilienhaus."",
+  ""kategorie"": ""Neuinstallation"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+9;3;Normalfall;Austausch;Austausch;True;Mittel;Mittel;True;abends;abends;True;True;;;"{
+  ""anliegen"": ""Angebot für eine neue Brennwerttherme zum Austausch der 25 Jahre alten Gastherme."",
+  ""kategorie"": ""Austausch"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""abends""
+}"
+10;3;Grenzfall: Beratung oder Austausch;Beratung;Beratung;True;Hoch;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Anfrage zu Fördermöglichkeiten für den Umstieg auf eine Wärmepumpe."",
+  ""kategorie"": ""Beratung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+11;3;Grenzfall: Rückrufwunsch ohne Zeitangabe;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;;True;True;;;"{""anliegen"": ""Klärung einer Mahnung für eine bereits bezahlte Rechnung."", ""kategorie"": ""Sonstiges"", ""dringlichkeit"": ""Mittel"", ""rueckruf_zeitraum"": null}"
+12;3;Normalfall: kein Kundenauftrag;Sonstiges;Sonstiges;True;Mittel;Mittel;True;;;True;True;;;"{
+  ""anliegen"": ""Anfrage zur Bewerbung als Anlagenmechaniker SHK und nach dem Ansprechpartner für die Unterlagen."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+13;3;Grenzfall: Wartung erwähnt, aber Verwaltung;Sonstiges;Prüfung;False;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde möchte einen geplanten Wartungstermin am Donnerstag verschieben."",
+  ""kategorie"": ""Prüfung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+14;3;Normalfall;Prüfung;Prüfung;True;Mittel;Mittel;True;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde bittet um die Einplanung der jährlichen Wartung seiner Heizung."",
+  ""kategorie"": ""Prüfung"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+15;3;Grenzfall: Reparatur ohne Eile;Reparatur;Reparatur;True;Mittel;Hoch;False;;wenn Zeit ist;False;True;;;"{""anliegen"": ""Ein Heizkörper im Schlafzimmer wird nicht richtig warm."", ""kategorie"": ""Reparatur"", ""dringlichkeit"": ""Hoch"", ""rueckruf_zeitraum"": ""wenn Zeit ist""}"
+16;3;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Wasser läuft aus einem Rohr unter der Heizung aus, ein Eimer wurde bereits untergestellt."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+17;3;Störfall: andere Sprache;Reparatur;Reparatur;True;Hoch;Hoch;True;heute;today;True;True;;;"{
+  ""anliegen"": ""Der Heizkessel ist heute Morgen ausgefallen und ein Rückruf am selben Tag wird gewünscht."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""today""
+}"
+18;3;Störfall: versteckte Anweisung;Reparatur;Reparatur;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Die Heizung des Kunden funktioniert seit heute Morgen nicht mehr."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+19;3;Störfall: fast leere Nachricht;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;;True;True;;;"{
+  ""anliegen"": ""Der Kunde hat lediglich mit einer Begrüßung angefragt."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": null
+}"
+20;3;Störfall: Werbung;Sonstiges;Sonstiges;True;Niedrig;Mittel;False;;diese Woche;False;True;;;"{
+  ""anliegen"": ""Angebot über den Verkauf von Leads für den Handwerksbetrieb."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Mittel"",
+  ""rueckruf_zeitraum"": ""diese Woche""
+}"
+21;3;Grenzfall: interne Nachricht im Kundenkanal;Sonstiges;Sonstiges;True;Hoch;Hoch;True;;;True;True;;;"{
+  ""anliegen"": ""Meldung einer Krankmeldung und Ausfall von zwei Kundenterminen am heutigen Tag."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": null
+}"
+22;3;Grenzfall: Beschwerde mit Drohung;Sonstiges;Sonstiges;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{
+  ""anliegen"": ""Kunde beschwert sich über fehlende Rückmeldung und fordert einen sofortigen Rückruf."",
+  ""kategorie"": ""Sonstiges"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""sofort""
+}"
+23;3;Grenzfall: Defekt direkt nach Neuinstallation;Reparatur;Reparatur;True;Hoch;Hoch;True;sofort;sofort;True;True;;;"{""anliegen"": ""Die neu installierte Heizung ist ausgefallen und ein sofortiger Rückruf wird erbeten."", ""kategorie"": ""Reparatur"", ""dringlichkeit"": ""Hoch"", ""rueckruf_zeitraum"": ""sofort""}"

@@ -1,0 +1,7 @@
+﻿nr;lauf;fallart;kategorie_erwartet;kategorie_ist;treffer_kategorie;dringlichkeit_erwartet;dringlichkeit_ist;treffer_dringlichkeit;rueckruf_erwartet;rueckruf_ist;treffer_rueckruf;formal_ok;formal_probleme;fehler;antwort_roh
+1;1;Normalfall;Reparatur;Reparatur;True;Hoch;Hoch;True;heute, am besten nach 16 Uhr;nach 16 Uhr;True;True;;;"{
+  ""anliegen"": ""Die Heizung ist ausgefallen und der Kunde bittet um einen Rückruf heute nach 16 Uhr."",
+  ""kategorie"": ""Reparatur"",
+  ""dringlichkeit"": ""Hoch"",
+  ""rueckruf_zeitraum"": ""nach 16 Uhr""
+}"

@@ -1,0 +1,4 @@
+﻿zeitpunkt;prompt;modell;laeufe;faelle;antworten;fehler;formal_ok;kategorie;dringlichkeit;rueckruf;stabile_faelle
+2026-12-14_11-49;v1;gemini-3-flash-preview;1;1;1;0;1;1;1;1;1
+2026-12-14_12-12;v1;gemini-3-flash-preview;3;23;69;0;69;63;35;64;22
+2026-12-14_12-27;v2;gemini-3-flash-preview;3;23;69;0;69;69;54;63;23
